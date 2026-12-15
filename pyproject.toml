@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aws-canary-deployments"
+version = "1.0.0"
+description = "Canary releases on ECS Fargate with CodeDeploy blue/green, judged by a statistical canary analysis Lambda that compares the new version with the old one."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = ["boto3>=1.35"]
+
+[project.optional-dependencies]
+dev = ["numpy>=2", "pytest>=8", "ruff>=0.17", "mypy>=2.0"]
+
+[project.scripts]
+canary = "canary.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT"]
+ignore = ["PT018"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/canary/cli.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+ignore_missing_imports = true
